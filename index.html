@@ -1,1 +1,178 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MannyCyberLab Game Studios</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #050816;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        header {
+            padding: 90px 20px;
+            background: radial-gradient(ellipse at top,
+                #24205c, #050816 75%);
+            border-bottom: 1px solid #00d9ff;
+        }
+
+        h1 {
+            font-size: clamp(32px, 6vw, 58px);
+            color: #00d9ff;
+            text-shadow: 0 0 25px #0077ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #b5a3ff;
+            letter-spacing: 5px;
+            font-size: 18px;
+        }
+
+        nav {
+            padding: 20px;
+            background: #0b1024;
+        }
+
+        nav a {
+            color: #00d9ff;
+            margin: 0 12px;
+            text-decoration: none;
+        }
+
+        section {
+            padding: 50px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h2 {
+            color: #00d9ff;
+        }
+
+        .games {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .game {
+            background: linear-gradient(
+                145deg, #111b35, #17102b);
+            border: 1px solid #45458c;
+            border-radius: 18px;
+            padding: 35px 25px;
+            box-shadow: 0 0 20px #713cff20;
+        }
+
+        .game h3 {
+            color: #c1a7ff;
+            font-size: 25px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 10px 20px;
+            border: 1px solid #00d9ff;
+            border-radius: 20px;
+            color: #00d9ff;
+        }
+
+        p {
+            line-height: 1.7;
+            color: #c6cce0;
+        }
+
+        a {
+            color: #00d9ff;
+        }
+
+        footer {
+            padding: 30px 20px;
+            background: #030510;
+            border-top: 1px solid #242b50;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>MannyCyberLab</h1>
+    <div class="subtitle">GAME STUDIOS</div>
+    <p>Play Beyond the Ordinary.</p>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#games">Games</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+    <h2>Welcome to MannyCyberLab</h2>
+    <p>
+        An independent game studio dedicated to creating
+        fun, exciting, and accessible gaming experiences.
+        Built with passion, creativity, and technology.
+    </p>
+</section>
+
+<section id="games">
+    <h2>Our Games</h2>
+
+    <div class="games">
+
+        <article class="game">
+            <h3>Nebula Defender:<br>Galaxy Mayhem</h3>
+            <p>
+                Defend the galaxy, battle alien fleets,
+                upgrade your spaceship, and survive
+                an epic interstellar adventure.
+            </p>
+            <span class="status">Coming Soon</span>
+            <p>Android</p>
+        </article>
+
+        <article class="game">
+            <h3>Delivery Madness</h3>
+            <p>
+                Explore Palm City, dodge obstacles,
+                deliver packages, and escape hilarious
+                dog chases in a colorful adventure.
+            </p>
+            <span class="status">In Development</span>
+        </article>
+
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact & Support</h2>
+    <p>Questions, feedback, or game support?</p>
+    <a href="mailto:mrpythehacker@gmail.com">
+        Contact MannyCyberLab Game Studios
+    </a>
+</section>
+
+<footer>
+    <p>
+        &copy; 2026 MannyCyberLab Game Studios.
+        All rights reserved.
+    </p>
+    <p>Independent Game Development</p>
+</footer>
+
+</body>
+</html>
+

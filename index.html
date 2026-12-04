@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,24 +17,30 @@
             text-align: center;
         }
 
-        header {
-            padding: 90px 20px;
-            background: radial-gradient(ellipse at top,
-                #24205c, #050816 75%);
-            border-bottom: 1px solid #00d9ff;
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0;
         }
 
-        h1 {
-            font-size: clamp(32px, 6vw, 58px);
-            color: #00d9ff;
-            text-shadow: 0 0 25px #0077ff;
-            margin-bottom: 10px;
+        .studio-hero {
+            background: radial-gradient(ellipse at 50% 30%, #15294f, #050816 73%);
+            border-bottom: 1px solid #00bde8;
         }
 
-        .subtitle {
-            color: #b5a3ff;
-            letter-spacing: 5px;
-            font-size: 18px;
+        .studio-hero-art {
+            width: min(100%, 1120px);
+            aspect-ratio: 1672 / 941;
+            max-height: 560px;
+            margin: 0 auto;
+            background: center / contain no-repeat url("assets/studio-hero.webp");
+        }
+
+        .studio-tagline {
+            margin: 0;
+            padding: 10px 16px 14px;
+            color: #d5e7ff;
+            font-size: clamp(14px, 2.5vw, 18px);
+            letter-spacing: .04em;
         }
 
         nav {
@@ -62,7 +67,7 @@
         .games {
             display: grid;
             grid-template-columns:
-                repeat(auto-fit, minmax(260px, 1fr));
+                repeat(auto-fit, minmax(min(100%, 260px), 1fr));
             gap: 25px;
         }
 
@@ -74,6 +79,36 @@
             padding: 35px 25px;
             box-shadow: 0 0 20px #713cff20;
         }
+
+        .game-featured {
+            border-color: #00c5e3;
+            padding-top: 18px;
+        }
+
+        .game-art {
+            width: 100%;
+            display: block;
+            aspect-ratio: 2.35;
+            object-fit: cover;
+            border-radius: 11px;
+        }
+
+        .game-details {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px 12px;
+        }
+
+        .privacy-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 4px;
+            text-underline-offset: .2em;
+        }
+
+        a:focus-visible { outline: 2px solid #fff; outline-offset: 4px }
 
         .game h3 {
             color: #c1a7ff;
@@ -107,10 +142,10 @@
 </head>
 <body>
 
-<header>
-    <h1>MannyCyberLab</h1>
-    <div class="subtitle">GAME STUDIOS</div>
-    <p>Play Beyond the Ordinary.</p>
+<header class="studio-hero">
+    <h1 class="sr-only">MannyCyberLab Game Studios</h1>
+    <div class="studio-hero-art" aria-hidden="true"></div>
+    <p class="studio-tagline">Play Beyond the Ordinary.</p>
 </header>
 
 <nav>
@@ -132,6 +167,15 @@
     <h2>Our Games</h2>
 
     <div class="games">
+
+        <article class="game game-featured">
+            <img class="game-art" src="assets/puzzle-adventure-kids.webp" alt="" loading="lazy">
+            <h3>Puzzle Adventure Kids</h3>
+            <p>Colorful jigsaw puzzles for kids and families. Pick a puzzle and play at your own pace.</p>
+            <p>Free to play. No ads. No in-app purchases.</p>
+            <div class="game-details"><span class="status">Coming Soon</span><span>Android</span></div>
+            <a class="privacy-link" href="puzzle-adventure-kids/privacidad.html">Privacy Policy / Privacidad</a>
+        </article>
 
         <article class="game">
             <h3>Nebula Defender:<br>Galaxy Mayhem</h3>
@@ -175,4 +219,3 @@
 
 </body>
 </html>
-

@@ -32,7 +32,7 @@
             aspect-ratio: 2 / 1;
             max-height: 560px;
             margin: 0 auto;
-            background: center / contain no-repeat url("assets/studio-team-hero.webp");
+            background: center / contain no-repeat url("assets/studio-team-navidad.webp");
         }
 
         .studio-tagline {
@@ -93,6 +93,15 @@
             border-radius: 11px;
         }
 
+        .atlas-portrait {
+            display: block;
+            width: 100%;
+            max-width: 720px;
+            height: auto;
+            margin: 0 auto;
+            border-radius: 11px;
+        }
+
         .game-details {
             display: flex;
             flex-wrap: wrap;
@@ -144,7 +153,7 @@
 
 <header class="studio-hero">
     <h1 class="sr-only">MannyCyberLab Game Studios</h1>
-    <div class="studio-hero-art" role="img" aria-label="Manny Cyber Lab Studio team: Manny, Atlas, Jarvis, Mark, and Nova."></div>
+    <div class="studio-hero-art" role="img" aria-label="Manny Cyber Lab Studio team in Santa hats: Manny, Atlas, Jarvis, Mark, and Nova."></div>
     <p class="studio-tagline">Play Beyond the Ordinary.</p>
 </header>
 
@@ -166,6 +175,7 @@
 <section id="project-atlas">
     <h2>Project Atlas 2027</h2>
     <article class="game game-featured" aria-labelledby="atlas-title">
+        <img class="atlas-portrait" src="assets/manny-y-atlas.webp" alt="Manny wearing a dark visor beside Atlas’s penguin display in the studio." width="1448" height="1086" loading="lazy" decoding="async">
         <h3 id="atlas-title">Meet Atlas</h3>
         <div class="game-details"><span class="status">In Progress</span></div>
         <p>Atlas is our physical robot prototype and future studio host. We’re developing an animated penguin face, local AI, voice, memory, and computer vision. The prototype is the foundation for a future Atlas AI app.</p>

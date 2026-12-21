@@ -147,6 +147,44 @@
             border-top: 1px solid #242b50;
             font-size: 14px;
         }
+
+        nav { line-height: 1.9; }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+            gap: 20px;
+        }
+        .project-card { text-align: left; padding: 22px; }
+        .project-card h3 { font-size: 22px; margin-top: 0; }
+        .project-form label { display: block; margin: 16px 0 5px; }
+        .project-form textarea, .project-form input {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #7378a1;
+            background: #0b1024;
+            color: #fff;
+            font: inherit;
+        }
+        .project-form textarea { min-height: 74px; resize: vertical; }
+        .project-form button {
+            margin-top: 15px;
+            padding: 12px 16px;
+            border: 0;
+            border-radius: 8px;
+            background: #00d9ff;
+            color: #050816;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .project-form :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+        .project-note { font-size: .9rem; margin-bottom: 0; }
+        @media (max-width: 420px) {
+            .project-card { padding: 16px; }
+            .project-form textarea, .project-form input { font-size: 16px; }
+        }
     </style>
 </head>
 <body>
@@ -161,6 +199,7 @@
     <a href="#about">About</a>
     <a href="#project-atlas">Project Atlas</a>
     <a href="#games">Games</a>
+    <a href="#services">Services / <span lang="es">Servicios</span></a>
     <a href="#contact">Contact</a>
 </nav>
 
@@ -216,6 +255,47 @@
     </div>
 </section>
 
+
+<section id="services" aria-labelledby="services-title">
+    <h2 id="services-title">Services / <span lang="es">Servicios</span></h2>
+    <div class="project-grid">
+        <article class="game project-card" aria-labelledby="project-en">
+            <h3 id="project-en">Tell Us About Your Project</h3>
+            <p>Want to build a website, create an app, or automate a task that’s taking up your time? At Manny Cyber Lab, we’ll help you figure out where to start, even if all you have is an idea.</p>
+            <p>If you already have a website or app, we can also review its security and help you decide what to fix first. We only do security reviews with your authorization and a clearly agreed scope.</p>
+            <p>If a quick answer can point you in the right direction, we’re happy to help at no charge. If your project needs hands-on work, we’ll tell you what’s included and what it’ll cost before we start. You decide whether to move forward.</p>
+            <form class="project-form" data-language="en" aria-describedby="project-note-en" hidden>
+                <label for="goal-en">What would you like to build or improve?</label>
+                <textarea id="goal-en" name="goal" rows="2" maxlength="450" required></textarea>
+                <label for="help-en">What do you need help with?</label>
+                <textarea id="help-en" name="help" rows="2" maxlength="450" required></textarea>
+                <label for="email-en">What email address should we use to reply?</label>
+                <input id="email-en" name="email" type="email" autocomplete="email" maxlength="254" required>
+                <button type="submit">Share Your Idea</button>
+            </form>
+            <p class="project-note" id="project-note-en">The button opens an email draft for you to review and send. Nothing is posted publicly. Please don’t include passwords or sensitive information.</p>
+            <p class="project-note"><a href="mailto:mrpythehacker@gmail.com?subject=Manny%20Cyber%20Lab%20project%20inquiry">Email us directly</a></p>
+        </article>
+        <article class="game project-card" lang="es" aria-labelledby="project-es">
+            <h3 id="project-es">Contanos tu proyecto</h3>
+            <p>¿Querés crear una página web, hacer una app o automatizar una tarea que te quita tiempo? En Manny Cyber Lab te ayudamos a definir por dónde empezar, aunque todavía solo tengás la idea.</p>
+            <p>Si ya tenés un sitio o una app, también podemos ayudarte a revisar su seguridad y priorizar qué conviene corregir, siempre con autorización y un alcance acordado.</p>
+            <p>Si podemos orientarte con una respuesta breve, lo hacemos sin costo. Si tu proyecto requiere trabajo, te decimos qué incluye y cuánto cuesta antes de empezar. Vos decidís si seguimos.</p>
+            <form class="project-form" data-language="es" aria-describedby="project-note-es" hidden>
+                <label for="goal-es">¿Qué querés crear o mejorar?</label>
+                <textarea id="goal-es" name="goal" rows="2" maxlength="450" required></textarea>
+                <label for="help-es">¿En qué necesitás ayuda?</label>
+                <textarea id="help-es" name="help" rows="2" maxlength="450" required></textarea>
+                <label for="email-es">¿A qué correo te podemos responder?</label>
+                <input id="email-es" name="email" type="email" autocomplete="email" maxlength="254" required>
+                <button type="submit">Contanos tu idea</button>
+            </form>
+            <p class="project-note" id="project-note-es">El botón abre un borrador de correo para que lo revisés y lo enviés. No se publica nada. No incluyás contraseñas ni datos sensibles.</p>
+            <p class="project-note"><a href="mailto:mrpythehacker@gmail.com?subject=Consulta%20de%20proyecto%20para%20Manny%20Cyber%20Lab">Escribinos por correo</a></p>
+        </article>
+    </div>
+</section>
+
 <section id="contact">
     <h2>Contact & Support</h2>
     <p>Questions, feedback, or game support?</p>
@@ -231,6 +311,27 @@
     </p>
     <p>Independent Game Development</p>
 </footer>
+
+
+<script>
+    document.querySelectorAll('.project-form').forEach((form) => {
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const spanish = form.dataset.language === 'es';
+            const questions = Array.from(form.querySelectorAll('label'));
+            const fields = questions.map((label) => form.elements.namedItem(document.getElementById(label.htmlFor).name));
+            const empty = fields.find((field) => !field.value.trim());
+            if (empty) {
+                empty.focus();
+                return;
+            }
+            const subject = spanish ? 'Consulta de proyecto para Manny Cyber Lab' : 'Manny Cyber Lab project inquiry';
+            const body = questions.map((label, i) => label.textContent + '\r\n' + fields[i].value.trim()).join('\r\n\r\n');
+            window.location.href = 'mailto:mrpythehacker@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        });
+        form.hidden = false;
+    });
+</script>
 
 </body>
 </html>
